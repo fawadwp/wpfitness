@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with fitness settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "goal": { "type": "string" },
+        "gender": { "type": "string" },
+        "age": { "type": "string" },
+        "heightUnit": { "type": "string" },
+        "heightValue": { "type": "string" },
+        "heightFt": { "type": "string" },
+        "heightIn": { "type": "string" },
+        "weightUnit": { "type": "string" },
+        "weightValue": { "type": "string" },
+        "goalWeight": { "type": "string" },
+        "pace": { "type": "string" },
+        "activityLevel": { "type": "string" },
+        "workoutTime": { "type": "string" },
+        "challenge": { "type": "string" },
+        "plan": { "type": "object", "description": "The AI-generated fitness, meal, and hydration plan" },
+        "createdAt": { "type": "number", "description": "Creation timestamp" },
+        "updatedAt": { "type": "number", "description": "Update timestamp" }
+      },
+      "required": ["userId"]
+    },
+    "DailyLog": {
+      "title": "Daily Log",
+      "description": "Stores user intake of food and macros for a specific day.",
+      "type": "object",
+      "properties": {
+        "logDate": { "type": "string", "description": "Date in YYYY-MM-DD format" },
+        "calories": { "type": "number" },
+        "protein": { "type": "number" },
+        "carbs": { "type": "number" },
+        "fat": { "type": "number" },
+        "hydration": { "type": "number" },
+        "steps": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["logDate"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": { "$ref": "User" },
+      "description": "Stores the user profile."
+    },
+    "users/{userId}/dailyLogs/{logDate}": {
+      "schema": { "$ref": "DailyLog" },
+      "description": "Stores the user's daily progress and macros."
+    }
+  }
+}

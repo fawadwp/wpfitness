@@ -1,0 +1,6 @@
+{
+  "name": "WebbyPanda Fitness Planner",
+  "description": "A fully functional onboarding flow and personalized AI fitness dashboard built with WebbyPanda Design System constraints.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
